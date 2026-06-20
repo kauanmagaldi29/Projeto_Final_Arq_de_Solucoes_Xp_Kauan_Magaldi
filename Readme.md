@@ -22,25 +22,25 @@ Abaixo está cada página com uma explicação rápida do que ela mostra.
 
 ### P1 — Executive Architecture
 
-![P1 Executive Architecture](arquitetura_kauan_magaldi_trabalho_final-P1_Executive_Architecture.jpg)
+![P1 Executive Architecture](P1_Executive_Architecture.jpg)
 
 Visão resumida pra quem precisa entender a arquitetura em poucos minutos. Mostra o caminho do usuário até o banco de dados, as três zonas de disponibilidade, a região de disaster recovery e a legenda de cores. Sem detalhe técnico em excesso — é a página que eu mostraria numa reunião com stakeholders de negócio.
 
 ### P2 — Solution Architecture
 
-![P2 Solution Architecture](arquitetura_kauan_magaldi_trabalho_final-P2_Solution_Architecture.jpg)
+![P2 Solution Architecture](P2_Solution_Architecture.jpg)
 
 Aqui entra o nível de detalhe técnico. Cada caixa tem o nome real do recurso (`agw-ecommerce-prod`, `vmss-ecommerce-prod`, `sql-ecommerce-prod`...), o serviço Azure usado, a função dele na arquitetura e a zona/região onde fica. É a página que um arquiteto ou engenheiro usaria pra implementar a solução sem precisar me perguntar nada.
 
 ### P3 — Security and IAM
 
-![P3 Security and IAM](arquitetura_kauan_magaldi_trabalho_final-P3_Security_and_IAM.jpg)
+![P3 Security and IAM](P3_Security_and_IAM.jpg)
 
 As quatro camadas de segurança da solução: borda e rede global, segmentação de rede, identidade/IAM e proteção de dados. Tem também o fluxo de autenticação Zero Trust passo a passo, mostrando como a VM se autentica no banco sem usar senha em nenhum momento.
 
 ### P4 — DR and Observability
 
-![P4 DR and Observability](arquitetura_kauan_magaldi_trabalho_final-P4_DR_and_Observability.jpg)
+![P4 DR and Observability](P4_DR_and_Observability.jpg)
 
 Disaster recovery e observabilidade. Tem os quatro cenários de falha que mapeei (falha de VM, falha de zona, falha de região inteira, corrupção de dados) com a resposta automática esperada em cada um, além dos pilares de observabilidade (Azure Monitor, Log Analytics, Application Insights) e os alertas configurados por severidade.
 

@@ -1,0 +1,524 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6" pages="4">
+  <diagram name="P1 Executive Architecture" id="p1-executive">
+    <mxGraphModel dx="2474" dy="2754" grid="1" gridSize="12" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1200" background="#000000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=22;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;PLATAFORMA ENTERPRISE DE E-COMMERCE - MICROSOFT AZURE&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="1500" x="190" y="-180" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_sub" parent="1" style="text;html=1;strokeColor=#3700CC;fillColor=#6a00ff;align=center;fontSize=11;fontColor=#ffffff;fontStyle=2;" value="Executive Architecture View&amp;nbsp; Provedor: Microsoft Azure  |  Região Primária: Brazil South  |  Região DR: South Central US" vertex="1">
+          <mxGeometry height="22" width="600" x="640" y="-132" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_internet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=13;fontStyle=1;" value="Internet" vertex="1">
+          <mxGeometry height="50" width="180" x="820" y="-72" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_frontdoor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" value="Azure Front Door Premium&#xa;(CDN + Global Load Balancer + WAF)" vertex="1">
+          <mxGeometry height="65" width="380" x="720" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_inet_fd" edge="1" parent="1" source="p1_internet" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;fontColor=#0078D4;fontStyle=1;html=1;" target="p1_frontdoor" value="HTTPS Global">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_azure_cloud" parent="1" style="swimlane;startSize=35;fillColor=#E8F4FD;strokeColor=#0078D4;strokeWidth=3;fontSize=14;fontStyle=1;fontColor=#003366;rounded=1;arcSize=2;" value="Microsoft Azure Cloud" vertex="1">
+          <mxGeometry height="820" width="1560" x="90" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_region_primary" parent="p1_azure_cloud" style="swimlane;startSize=30;fillColor=#EAF3FF;strokeColor=#0078D4;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#003366;rounded=1;" value="Região Primária - Brazil South" vertex="1">
+          <mxGeometry height="710" width="1380" x="30" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_ddos" parent="p1_region_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=11;fontStyle=1;" value="Azure DDoS Protection Standard" vertex="1">
+          <mxGeometry height="55" width="310" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_appgw" parent="p1_region_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" value="Application Gateway WAF v2&#xa;Zone-Redundant · SSL Termination · OWASP Top 10" vertex="1">
+          <mxGeometry height="65" width="370" x="500" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_fd_appgw" edge="1" parent="p1_region_primary" source="p1_appgw" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;html=1;" target="p1_appgw" value="HTTPS :443">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_vnet" parent="p1_region_primary" style="swimlane;startSize=30;fillColor=#DDEEFF;strokeColor=#4A90D9;fontSize=11;fontStyle=1;rounded=1;fontColor=#000000;" value="Virtual Network - vnet-ecommerce-prod  (10.0.0.0/16)  |  snet-app: 10.0.1.0/24  |  NSG: Allow 443 somente do AppGW" vertex="1">
+          <mxGeometry height="430" width="1290" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_az1" parent="p1_vnet" style="swimlane;startSize=30;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 1&#xa;Brazil South -Zone 1" vertex="1">
+          <mxGeometry height="340" width="370" x="30" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm1a" parent="p1_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;" value="Máquina Virtual (VMSS #1)&lt;br&gt;Ubuntu Server 22.04 LTS&lt;br&gt;Instância Fixa - Min: 3" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm1b" parent="p1_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;" value="Máquina Virtual (VMSS #4)&#xa;Ubuntu Server 22.04 LTS&#xa;Instância de Scale-Out (Max: 6)" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_id1" parent="p1_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;" value="Managed Identity&#xa;(System-Assigned)" vertex="1">
+          <mxGeometry height="50" width="320" x="25" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_az2" parent="p1_vnet" style="swimlane;startSize=30;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 2&#xa;Brazil South - Zone 2" vertex="1">
+          <mxGeometry height="340" width="370" x="460" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm2a" parent="p1_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;" value="Máquina Virtual (VMSS #2)&lt;br&gt;Ubuntu Server 22.04 LTS&lt;br&gt;Instância Fixa - Min: 3" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm2b" parent="p1_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;" value="Máquina Virtual (VMSS #5)&#xa;Ubuntu Server 22.04 LTS&#xa;Instância de Scale-Out (Max: 6)" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_id2" parent="p1_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;" value="Managed Identity&#xa;(System-Assigned)" vertex="1">
+          <mxGeometry height="50" width="320" x="25" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_az3" parent="p1_vnet" style="swimlane;startSize=30;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 3&#xa;Brazil South - Zone 3" vertex="1">
+          <mxGeometry height="340" width="370" x="890" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm3a" parent="p1_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;" value="Máquina Virtual (VMSS #3)&lt;br&gt;Ubuntu Server 22.04 LTS&lt;br&gt;Instância Fixa - Min: 3" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vm3b" parent="p1_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;" value="Máquina Virtual (VMSS #6)&#xa;Ubuntu Server 22.04 LTS&#xa;Instância de Scale-Out (Max: 6)" vertex="1">
+          <mxGeometry height="70" width="320" x="25" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_id3" parent="p1_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;" value="Managed Identity&#xa;(System-Assigned)" vertex="1">
+          <mxGeometry height="50" width="320" x="25" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_vmss_bar" parent="p1_vnet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=11;fontStyle=1;" value="VM Scale Set (VMSS) - Autoscale: Mínimo 3 / Máximo 6 Instâncias  |  CPU &amp;gt; 70% -&amp;gt; Scale-Out  ·  CPU &amp;lt; 30% -&amp;gt;Scale-In  |  Política: Balanceamento uniforme entre as 3 zonas" vertex="1">
+          <mxGeometry height="25" width="1230" x="30" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_monitor" parent="p1_region_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=11;fontStyle=1;" value="Azure Monitor + Log Analytics + Application Insights&#xa;Alertas: CPU &gt; 80% · Latência &gt; 500ms · HTTP 5xx &gt; 1%" vertex="1">
+          <mxGeometry height="65" width="700" x="335" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_mon" edge="1" parent="p1_region_primary" source="p1_vnet" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#82B366;dashed=1;html=1;" target="p1_monitor" value="Logs &amp; Métricas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e1" edge="1" parent="p1_azure_cloud" source="p1_appgw" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;fontColor=#0078D4;fontStyle=1;html=1;" target="p1_vnet" value="HTTPS :443 · TLS 1.2+">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_fd_in" edge="1" parent="1" source="p1_frontdoor" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;html=1;" target="p1_appgw" value="Roteamento Global&#xa;HTTPS">
+          <mxGeometry relative="1" x="-0.6649" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="910" y="280" />
+              <mxPoint x="910" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;fontSize=11;align=left;spacingLeft=12;" value="&lt;font style=&quot;color: rgb(51, 51, 255);&quot;&gt;LEGENDA: Fluxo de dados principal (HTTPS/TCP)    - Observabilidade / Logs    🟦  Componente Azure PaaS    🔵  Componente IaaS (VMSS)    ⬜ tracejado = instância de scale-out&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="892" x="972" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_dr_region" parent="1" style="swimlane;startSize=30;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#7A4A00;rounded=1;" value="Região DR -South Central US&#xa; (Região Pareada da Brazil South)" vertex="1">
+          <mxGeometry height="336" width="240" x="1705" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_sql_dr" parent="p1_dr_region" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E65100;strokeColor=#BF360C;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" value="Azure SQL Database&lt;br&gt;Geo-Réplica Secundária&lt;br&gt;VendasDB -Geo Replica&lt;br&gt;Auto-Failover Group&lt;br&gt;RTO ≈ 5 min · RPO ≈ 5 seg" vertex="1">
+          <mxGeometry height="160" width="200" x="25" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_dr_note" parent="p1_dr_region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;fontColor=#5C3A00;fontSize=10;" value="SLA: 99,99%&#xa;Failover Automático&#xa;(política configurada)" vertex="1">
+          <mxGeometry height="75" width="200" x="25" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_sql_dr" edge="1" parent="1" source="p1_sql_primary" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#E65100;fontColor=#E65100;fontStyle=1;html=1;" target="p1_sql_dr" value="Replicação Geográfica Ativa&#xa;(Assíncrona)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2028" y="682" />
+              <mxPoint x="2028" y="358" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_sql_primary" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#003366;strokeColor=#001A33;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" value="Azure SQL Database&lt;br&gt;Business Critical-&amp;nbsp; Zone-Redundant&lt;br&gt;VendasDB -Primary Database&lt;br&gt;Private Endpoint ativo · RBAC aplicado" vertex="1">
+          <mxGeometry height="140" width="250" x="1700" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e_vm_sql" edge="1" parent="1" source="p1_vnet" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;fontColor=#003366;fontStyle=1;html=1;" target="p1_sql_primary" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;TCP 1433&lt;br&gt;Private Link&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1680" y="635" />
+              <mxPoint x="1680" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_kv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;" value="Azure Key Vault&#xa;Segredos · Certificados · Chaves" vertex="1">
+          <mxGeometry height="60" width="250" x="1700" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_backup" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#333333;fontSize=10;fontStyle=1;" value="Backup Automático&lt;br&gt;PITR: 7-35 dias · RA-GRS" vertex="1">
+          <mxGeometry height="80" width="250" x="1700" y="888" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="P2 Solution Architecture" id="p2-solution">
+    <mxGraphModel dx="1546" dy="2371" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=22;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;SOLUTION ARCHITECTURE - VISÃO TÉCNICA DETALHADA&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="1800" x="210" y="-100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_sub" parent="1" style="text;html=1;strokeColor=#005700;fillColor=#008a00;align=center;fontSize=11;fontColor=#ffffff;fontStyle=2;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Todos os componentes Azure como o nome do recurso, serviço, função e região e zona Adequado para revisão técnica e implementação via Terraform&lt;/font&gt;" vertex="1">
+          <mxGeometry height="22" width="810" x="695" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6a00ff;strokeColor=#3700CC;fontSize=12;fontStyle=1;fontColor=#ffffff;" value="Usuários / Parceiros&lt;br&gt;(Internet - Acesso Global)" vertex="1">
+          <mxGeometry height="60" width="260" x="950" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_tier0_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#003366;align=left;" value="TIER 0 - GLOBAL EDGE &amp; CDN" vertex="1">
+          <mxGeometry height="25" width="350" x="80" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_fd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=left;spacingLeft=10;" value="Azure Front Door Premium&#xa;Recurso: afd-ecommerce-prod&#xa;Função: CDN global + roteamento + WAF&#xa;Região: Global (Microsoft Edge PoPs)" vertex="1">
+          <mxGeometry height="80" width="300" x="930" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_user_fd" edge="1" parent="1" source="p2_user" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;fontStyle=1;html=1;" target="p2_fd" value="HTTPS :443 · TLS 1.2+">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_cloud" parent="1" style="swimlane;startSize=35;fillColor=#6a00ff;strokeColor=#3700CC;strokeWidth=3;fontSize=14;fontStyle=1;fontColor=#ffffff;rounded=1;arcSize=2;" value="Microsoft Azure Cloud" vertex="1">
+          <mxGeometry height="1190" width="2140" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_bs" parent="p2_cloud" style="swimlane;startSize=30;fillColor=#6a00ff;strokeColor=#3700CC;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#ffffff;rounded=1;" value="Região Primária - Brazil South (brazilsouth)" vertex="1">
+          <mxGeometry height="1050" width="1640" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_tier1_lbl" parent="p2_bs" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#003366;" value="TIER 1 - INGRESS &amp; PROTEÇÃO" vertex="1">
+          <mxGeometry height="22" width="300" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ddos" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure DDoS Protection Standard&#xa;Recurso: ddos-ecommerce-prod&#xa;Função: Mitigação volumétrica L3/L4&#xa;Escopo: Virtual Network inteira" vertex="1">
+          <mxGeometry height="90" width="320" x="530" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_appgw" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Application Gateway WAF v2&#xa;Recurso: agw-ecommerce-prod&#xa;Função: Load Balancer L7 + WAF + SSL Termination&#xa;Config: Zone-Redundant · Backend Pool = VMSS&#xa;Regras WAF: OWASP Core Rule Set 3.2" vertex="1">
+          <mxGeometry height="100" width="430" x="890" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_fd_appgw" edge="1" parent="p2_bs" source="p2_appgw" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#0078D4;html=1;" target="p2_appgw" value="HTTPS :443&#xa;Roteamento">
+          <mxGeometry relative="1" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="870" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_vnet" parent="p2_bs" style="swimlane;startSize=28;fillColor=#6a00ff;strokeColor=#3700CC;strokeWidth=2;fontSize=11;fontStyle=1;rounded=1;fontColor=#ffffff;" value="Virtual Network - vnet-ecommerce-prod  |  Address Space: 10.0.0.0/16  |  snet-app: 10.0.1.0/24  |  snet-db: 10.0.2.0/24  |  NSG: nsg-app-ecommerce" vertex="1">
+          <mxGeometry height="580" width="1580" x="40" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_az1" parent="p2_vnet" style="swimlane;startSize=28;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 1  ·  Brazil South - Zone 1" vertex="1">
+          <mxGeometry height="490" width="470" x="60" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm1a" parent="p2_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Máquina Virtual - VMSS Instância #1&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Tamanho: Standard_D2s_v3 (2 vCPU · 8 GB RAM)&lt;br&gt;Função: Hospeda API REST de E-commerce&lt;br&gt;Zona: Brazil South - Zone 1" vertex="1">
+          <mxGeometry height="120" width="430" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm1b" parent="p2_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;align=left;spacingLeft=8;" value="Máquina Virtual - VMSS Instância #4  [SCALE-OUT]&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Função: Instância adicional - acionada quando CPU &gt; 70%&lt;br&gt;Zona: Brazil South - Zone 1" vertex="1">
+          <mxGeometry height="110" width="430" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_id1" parent="p2_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Managed Identity (System-Assigned)&#xa;Serviço: Azure Managed Identity&#xa;Função: Autenticação zero-secret no SQL DB&#xa;RBAC: db_datareader + db_datawriter" vertex="1">
+          <mxGeometry height="90" width="430" x="20" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_pe1" parent="p2_az1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Private Endpoint&#xa;Recurso: pe-sqldb-az1&#xa;Função: Acesso privado ao SQL DB via VNet" vertex="1">
+          <mxGeometry height="60" width="430" x="20" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_az2" parent="p2_vnet" style="swimlane;startSize=28;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 2  ·  Brazil South - Zone 2" vertex="1">
+          <mxGeometry height="490" width="470" x="560" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm2a" parent="p2_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Máquina Virtual&amp;nbsp; VMSS Instância #2&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Tamanho: Standard_D2s_v3 (2 vCPU · 8 GB RAM)&lt;br&gt;Função: Hospeda API REST de E-commerce&lt;br&gt;Zona: Brazil South - Zone 2" vertex="1">
+          <mxGeometry height="120" width="430" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm2b" parent="p2_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;align=left;spacingLeft=8;" value="Máquina Virtual - VMSS Instância #5  [SCALE-OUT]&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Função: Instância adicional -acionada quando CPU &amp;gt; 70%&lt;br&gt;Zona: Brazil South - Zone 2" vertex="1">
+          <mxGeometry height="110" width="430" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_id2" parent="p2_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Managed Identity (System-Assigned)&#xa;Serviço: Azure Managed Identity&#xa;Função: Autenticação zero-secret no SQL DB&#xa;RBAC: db_datareader + db_datawriter" vertex="1">
+          <mxGeometry height="90" width="430" x="20" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_pe2" parent="p2_az2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Private Endpoint&#xa;Recurso: pe-sqldb-az2&#xa;Função: Acesso privado ao SQL DB via VNet" vertex="1">
+          <mxGeometry height="60" width="430" x="20" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_az3" parent="p2_vnet" style="swimlane;startSize=28;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="Availability Zone 3  ·  Brazil South - Zone 3" vertex="1">
+          <mxGeometry height="490" width="470" x="1050" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm3a" parent="p2_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Máquina Virtual - VMSS Instância #3&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Tamanho: Standard_D2s_v3 (2 vCPU · 8 GB RAM)&lt;br&gt;Função: Hospeda API REST de E-commerce&lt;br&gt;Zona: Brazil South&amp;nbsp; - Zone 3" vertex="1">
+          <mxGeometry height="120" width="430" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vm3b" parent="p2_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;dashed=1;align=left;spacingLeft=8;" value="Máquina Virtual - VMSS Instância #6  [SCALE-OUT]&lt;br&gt;Serviço: Azure Virtual Machine Scale Set&lt;br&gt;Imagem: Ubuntu Server 22.04 LTS Gen2&lt;br&gt;Função: Instância adicional&amp;nbsp; acionada quando CPU &amp;gt; 70%&lt;br&gt;Zona: Brazil South -Zone 3" vertex="1">
+          <mxGeometry height="110" width="430" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_id3" parent="p2_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Managed Identity (System-Assigned)&#xa;Serviço: Azure Managed Identity&#xa;Função: Autenticação zero-secret no SQL DB&#xa;RBAC: db_datareader + db_datawriter" vertex="1">
+          <mxGeometry height="90" width="430" x="20" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_pe3" parent="p2_az3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Private Endpoint&#xa;Recurso: pe-sqldb-az3&#xa;Função: Acesso privado ao SQL DB via VNet" vertex="1">
+          <mxGeometry height="60" width="430" x="20" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_vmss_bar" parent="p2_vnet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=10;fontStyle=1;" value="VM Scale Set (VMSS) -vmss-ecommerce-prod  |Autoscale: Min 3 / Max 6  |  CPU &amp;gt; 70% -&amp;gt; Scale-Out  ·  CPU &amp;lt; 30% -&amp;gt;Scale-In  |  Health Probe: HTTP /health :80  |  Upgrade Policy: Rolling" vertex="1">
+          <mxGeometry height="25" width="1560" x="20" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_sql_tier_lbl" parent="p2_bs" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;TIER 3 — DADOS (PaaS)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="22" width="140" x="440" y="778" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_sql" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#003366;strokeColor=#001A33;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;spacingLeft=10;" value="Azure SQL Database - Business Critical · Zone-Redundant&lt;br&gt;Recurso: sql-ecommerce-prod / VendasDB - Primary Database&lt;br&gt;Serviço: Azure SQL Database (PaaS -Fully Managed)&lt;br&gt;Função: Persistência de dados de pedidos, clientes, produtos&lt;br&gt;Região: Brazil South · Réplicas síncronas nas 3 zonas&lt;br&gt;Autenticação: Azure AD only (SQL Auth desabilitado)&lt;br&gt;SKU: Business Critical -4 vCores · 20.4 GB RAM&lt;br&gt;Backup: PITR 7-35 dias · RA-GRS · Backup geo-redundante" vertex="1">
+          <mxGeometry height="160" width="460" x="500" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_kv" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=10;" value="Azure Key Vault&#xa;Recurso: kv-ecommerce-prod&#xa;Serviço: Azure Key Vault&#xa;Função: Gestão de Segredos, Certificados TLS e Chaves&#xa;Acesso: Managed Identity das VMs" vertex="1">
+          <mxGeometry height="110" width="380" x="980" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lawrk" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=10;" value="Log Analytics Workspace&#xa;Recurso: law-ecommerce-prod&#xa;Função: Repositório centralizado de logs" vertex="1">
+          <mxGeometry height="80" width="250" x="1380" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_vm_sql" edge="1" parent="p2_bs" source="p2_vnet" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#003366;fontColor=#003366;fontStyle=1;html=1;" target="p2_sql" value="TCP 1433&#xa;Private Link">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_vm_kv" edge="1" parent="p2_bs" source="p2_vnet" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#9673A6;dashed=1;html=1;" target="p2_kv" value="HTTPS&#xa;Managed Identity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_monitor" parent="p2_bs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=11;fontStyle=1;align=left;spacingLeft=12;" value="Azure Monitor  |  Recurso: mon-ecommerce-prod&#xa;Application Insights: appi-ecommerce-prod  |  Log Analytics: law-ecommerce-prod&#xa;Alertas configurados: CPU &gt; 80% · Latência &gt; 500ms · HTTP 5xx &gt; 1% · Falha de conexão DB" vertex="1">
+          <mxGeometry height="80" width="410" x="70" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_dr" parent="p2_cloud" style="swimlane;startSize=30;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#7A4A00;rounded=1;" value="Região DR -South Central US" vertex="1">
+          <mxGeometry height="460" width="380" x="1700" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_sql_geo" parent="p2_dr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=#BF360C;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;spacingLeft=10;" value="Azure SQL Database&lt;br&gt;Geo-Réplica Secundária&lt;br&gt;Recurso: sql-ecommerce-dr&lt;br&gt;VendasDB -Geo Replica&lt;br&gt;Serviço: Active Geo-Replication&lt;br&gt;Auto-Failover Group: fg-ecommerce&lt;br&gt;Modo: Somente Leitura (em standby)&lt;br&gt;RTO: ≈ 5 minutos&lt;br&gt;RPO: ≈ 5 segundos" vertex="1">
+          <mxGeometry height="180" width="340" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_dr_mon" parent="p2_dr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=10;" value="Azure Monitor (DR)&#xa;Recurso: mon-ecommerce-dr&#xa;Função: Monitoramento da réplica e failover" vertex="1">
+          <mxGeometry height="90" width="240" x="110" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_repl" edge="1" parent="p2_dr" source="p2_sql" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#E65100;fontColor=#E65100;fontStyle=1;html=1;" value="Replicação Geográfica Ativa&#xa;(Assíncrona · Contínua)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1020" y="420" />
+              <mxPoint x="80" y="420" />
+            </Array>
+            <mxPoint x="-1120" y="990" as="sourcePoint" />
+            <mxPoint x="80" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="P3 Security and IAM" id="p3-security">
+    <mxGraphModel dx="2249" dy="1413" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=22;fontStyle=1;fontColor=#5C0000;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;SECURITY &amp;amp; IAM - CAMADA DE SEGURANÇA ENTERPRISE&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="1600" x="200" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_sub" parent="1" style="text;html=1;strokeColor=#3700CC;fillColor=#6a00ff;align=center;fontSize=11;fontColor=#ffffff;fontStyle=2;" value="Defense in Depth - 7 camadas de segurança  |  Princípio do Menor Privilégio  |  Zero Trust Network  |  Sem credenciais estáticas em código" vertex="1">
+          <mxGeometry height="22" width="690" x="655" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l1" parent="1" style="swimlane;startSize=28;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=12;fontStyle=1;fontColor=#5C3A00;rounded=1;" value="CAMADA 1 -BORDA E REDE GLOBAL" vertex="1">
+          <mxGeometry height="170" width="1880" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ddos2" parent="p3_l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure DDoS Protection Standard&#xa;Recurso: ddos-ecommerce-prod&#xa;Função: Mitigação automática de ataques L3/L4&#xa;Cobertura: Toda a Virtual Network&#xa;Alertas: Volume anômalo de tráfego" vertex="1">
+          <mxGeometry height="110" width="340" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_fd_waf" parent="p3_l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Front Door - WAF Policy&lt;br&gt;Recurso: waf-fd-ecommerce&lt;br&gt;Função: Proteção global na camada 7 (L7)&lt;br&gt;Regras: Rate Limiting · Geo-bloqueio&lt;br&gt;Modo: Prevention (bloqueio ativo)" vertex="1">
+          <mxGeometry height="110" width="340" x="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_agw_waf" parent="p3_l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Application Gateway -WAF v2&lt;br&gt;Recurso: agw-ecommerce-prod&lt;br&gt;Função: WAF regional na entrada da VNet&lt;br&gt;Regras: OWASP CRS 3.2 (SQLi, XSS, RFI...)&lt;br&gt;TLS: Apenas TLS 1.2 e 1.3 aceitos" vertex="1">
+          <mxGeometry height="110" width="340" x="780" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_tls" parent="p3_l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="TLS / Certificados&#xa;Serviço: Azure Key Vault (kv-ecommerce-prod)&#xa;Função: Armazena certificados TLS wildcard&#xa;Renovação: Automática via App Gateway&#xa;Protocolo mínimo: TLS 1.2" vertex="1">
+          <mxGeometry height="110" width="340" x="1160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_pip" parent="p3_l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Public IP (Apenas App Gateway)&#xa;Recurso: pip-agw-ecommerce&#xa;Função: Único ponto público de entrada&#xa;VMs: Sem IP público (acesso apenas pela VNet)&#xa;SQL DB: Sem IP público (Private Endpoint)" vertex="1">
+          <mxGeometry height="110" width="310" x="1540" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l2" parent="1" style="swimlane;startSize=28;fillColor=#E8F4FD;strokeColor=#0078D4;fontSize=12;fontStyle=1;fontColor=#003366;rounded=1;" value="CAMADA 2 -SEGMENTAÇÃO DE REDE (NSG + Private Link)" vertex="1">
+          <mxGeometry height="170" width="1880" x="60" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_nsg" parent="p3_l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Network Security Group -nsg-app-ecommerce&lt;br&gt;Regra Inbound 100: Allow 443 de AppGW subnet -&amp;gt; snet-app&lt;br&gt;Regra Inbound 200: Allow 80 de AppGW subnet -&amp;gt;snet-app&lt;br&gt;Regra Inbound 4096: Deny All (todas as demais origens)&lt;br&gt;Regra Outbound: Allow 1433 de snet-app -&amp;gt;Private Endpoint" vertex="1">
+          <mxGeometry height="110" width="550" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_pe" parent="p3_l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Private Endpoint --pe-sqldb-ecommerce&lt;br&gt;Serviço: Azure Private Link&lt;br&gt;Função: Acesso privado ao SQL DB dentro da VNet&lt;br&gt;IP privado: 10.0.2.10 (snet-db)&lt;br&gt;Resultado: SQL DB sem exposição à internet pública" vertex="1">
+          <mxGeometry height="110" width="440" x="610" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_dns" parent="p3_l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#4A90D9;fontColor=#003366;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Private DNS Zone&#xa;Recurso: privatelink.database.windows.net&#xa;Função: Resolve o FQDN do SQL DB para IP privado&#xa;Escopo: Linkada à vnet-ecommerce-prod&#xa;Resultado: Transparente para a aplicação" vertex="1">
+          <mxGeometry height="110" width="380" x="1090" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_fw" parent="p3_l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#5C3A00;fontSize=10;dashed=1;align=left;spacingLeft=8;" value="Azure Firewall (Opcional -Evolução Futura)&lt;br&gt;Serviço: Azure Firewall Premium&lt;br&gt;Função: Inspeção L7 de tráfego Outbound&lt;br&gt;Status: Recomendado para produção enterprise&lt;br&gt;Alternativa atual: NSG + Private Link" vertex="1">
+          <mxGeometry height="110" width="340" x="1510" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l3" parent="1" style="swimlane;startSize=28;fillColor=#F3E5F5;strokeColor=#9673A6;fontSize=12;fontStyle=1;fontColor=#4A235A;rounded=1;" value="CAMADA 3 -IDENTIDADE &amp; CONTROLE DE ACESSO (IAM / Zero Trust)" vertex="1">
+          <mxGeometry height="200" width="1880" x="60" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_aad" parent="p3_l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Active Directory (Azure AD)&#xa;Tenant: ecommerce.onmicrosoft.com&#xa;Função: Identity Provider central para todos os recursos&#xa;Features: MFA · Conditional Access · PIM" vertex="1">
+          <mxGeometry height="140" width="380" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_mi" parent="p3_l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Managed Identity (System-Assigned)&lt;br&gt;Escopo: Cada instância da VMSS&lt;br&gt;Função: Identidade gerenciada - elimina senhas no código&lt;br&gt;Token: Gerado automaticamente pelo Azure AD&lt;br&gt;Validade: Curta duração, rotacionado automaticamente&lt;br&gt;Uso: Autenticação no SQL DB + Key Vault" vertex="1">
+          <mxGeometry height="140" width="420" x="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_rbac" parent="p3_l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure RBAC -Controle de Acesso&lt;br&gt;&lt;br&gt;Managed Identity -&amp;gt; SQL DB:&lt;br&gt;  Role: db_datareader + db_datawriter&lt;br&gt;  Escopo: Apenas VendasDB&lt;br&gt;&lt;br&gt;Managed Identity -&amp;gt; Key Vault:&lt;br&gt;  Role: Key Vault Secrets User&lt;br&gt;  Escopo: Apenas kv-ecommerce-prod" vertex="1">
+          <mxGeometry height="140" width="400" x="900" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_kv2" parent="p3_l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Key Vault -kv-ecommerce-prod&lt;br&gt;Segredos: Connection strings de 3rd party&lt;br&gt;Certificados: TLS wildcard *.ecommerce.com&lt;br&gt;Chaves: Chave de criptografia da aplicação&lt;br&gt;Acesso: RBAC (Key Vault Secrets User)&lt;br&gt;Soft Delete: Habilitado (90 dias)" vertex="1">
+          <mxGeometry height="140" width="270" x="1340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_pim" parent="p3_l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="PIM (Privileged Identity Management)&#xa;Função: Acesso JIT para operações&#xa;admnistrativas em produção&#xa;Aprovação obrigatória para roles&#xa;com escopo em produção" vertex="1">
+          <mxGeometry height="140" width="220" x="1640" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l4" parent="1" style="swimlane;startSize=28;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=12;fontStyle=1;fontColor=#1A5E20;rounded=1;" value="CAMADA 4 - PROTEÇÃO DE DADOS (Encryption at Rest &amp; in Transit)" vertex="1">
+          <mxGeometry height="155" width="1880" x="60" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_enc_transit" parent="p3_l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Criptografia em Trânsito&lt;br&gt;Protocolo: TLS 1.2 / TLS 1.3&lt;br&gt;Aplicado em: Front Door -&amp;gt; AppGW · AppGW -&amp;gt;VM · VM -&amp;gt;SQL DB&lt;br&gt;Cipher Suites: apenas GCM/SHA256+" vertex="1">
+          <mxGeometry height="100" width="450" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_enc_rest" parent="p3_l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Criptografia em Repouso&#xa;Discos das VMs: Azure Disk Encryption (ADE)&#xa;  Chave: Armazenada no Key Vault&#xa;SQL Database: TDE (Transparent Data Encryption)&#xa;  Chave: Customer-Managed Key no Key Vault&#xa;Backups: Criptografados automaticamente (RA-GRS)" vertex="1">
+          <mxGeometry height="100" width="490" x="510" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_defender" parent="p3_l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Microsoft Defender for Cloud&#xa;Plano: Defender for Servers (VMs)&#xa;Plano: Defender for SQL&#xa;Função: Threat Detection · Vulnerability Assessment&#xa;Just-In-Time VM Access: Habilitado" vertex="1">
+          <mxGeometry height="100" width="420" x="1040" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_policy" parent="p3_l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Policy&#xa;Políticas ativas:&#xa;• Require TLS 1.2 minimum&#xa;• Require Private Endpoint for SQL&#xa;• No Public IP on VMs&#xa;• Require Key Vault for secrets&#xa;Modo: Deny (bloqueia recursos não conformes)" vertex="1">
+          <mxGeometry height="100" width="360" x="1500" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_flow_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;FLUXO DE AUTENTICAÇÃO — ZERO TRUST (VM → SQL DB)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="25" width="900" x="60" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_f1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;" value="1. VM requisita token&#xa;ao Azure AD endpoint&#xa;(via Managed Identity)" vertex="1">
+          <mxGeometry height="80" width="200" x="60" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_f2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#4A235A;fontSize=10;fontStyle=1;" value="2. Azure AD valida&#xa;a identidade da instância&#xa;e emite token JWT" vertex="1">
+          <mxGeometry height="80" width="200" x="310" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_f3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;" value="3. VM apresenta token&#xa;ao SQL DB via&#xa;Private Endpoint" vertex="1">
+          <mxGeometry height="80" width="200" x="560" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_f4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;" value="4. SQL DB valida&#xa;RBAC (db_datareader +&#xa;db_datawriter)" vertex="1">
+          <mxGeometry height="80" width="200" x="810" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_f5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#003366;strokeColor=#001A33;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" value="5. Acesso concedido&#xa;apenas ao banco&#xa;VendasDB" vertex="1">
+          <mxGeometry height="80" width="200" x="1060" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ef1" edge="1" parent="1" source="p3_f1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0078D4;" target="p3_f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ef2" edge="1" parent="1" source="p3_f2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673A6;" target="p3_f3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ef3" edge="1" parent="1" source="p3_f3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B85450;" target="p3_f4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ef4" edge="1" parent="1" source="p3_f4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82B366;" target="p3_f5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_zerotrust" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#5C3A00;fontSize=11;fontStyle=1;" value="PRINCÍPIO ZERO TRUST APLICADO: Verificar explicitamente (Azure AD + RBAC)  · Usar acesso com menor privilégio (db_datareader/writer apenas)  · Assumir violação (Defender for Cloud + monitoring ativo)" vertex="1">
+          <mxGeometry height="40" width="1880" x="60" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="dy6UrSqyd4cOdmqURXK7-1" edge="1" parent="1" source="p3_mi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fillColor=#d80073;strokeColor=#A50040;" target="p3_enc_rest" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="710" />
+              <mxPoint x="690" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="P4 DR and Observability" id="p4-dr-obs">
+    <mxGraphModel dx="4474" dy="1554" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=22;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;DISASTER RECOVERY &amp;amp; OBSERVABILITY - RESILIÊNCIA E VISIBILIDADE TOTAL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="1600" x="200" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_sub" parent="1" style="text;html=1;strokeColor=#3700CC;fillColor=#6a00ff;align=center;fontSize=11;fontColor=#ffffff;fontStyle=2;" value="RTO =5 min - RPO = 5 seg - SLA 99,99% - Failover automático entre regiões  |  Observabilidade completa em todas as camadas" vertex="1">
+          <mxGeometry height="22" width="750" x="600" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;ARQUITETURA DE DISASTER RECOVERY&lt;/font&gt;" vertex="1">
+          <mxGeometry height="25" width="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_primary" parent="1" style="swimlane;startSize=30;fillColor=#EAF3FF;strokeColor=#0078D4;strokeWidth=3;fontSize=13;fontStyle=1;fontColor=#003366;rounded=1;" value="Região Primária -Brazil South (ATIVO)" vertex="1">
+          <mxGeometry height="450" width="950" x="-20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_primary_appgw" parent="p4_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" value="Application Gateway WAF v2&#xa;agw-ecommerce-prod&#xa;Zone-Redundant · Ativo" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_primary_vmss" parent="p4_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#0078D4;fontColor=#003366;fontSize=10;fontStyle=1;" value="VM Scale Set -vmss-ecommerce-prod&lt;br&gt;3 Instâncias Ativas (Zones 1, 2, 3)&lt;br&gt;Health Probe: HTTP /health :80&lt;br&gt;Status: SERVING TRAFFIC" vertex="1">
+          <mxGeometry height="90" width="320" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_primary_sql" parent="p4_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#003366;strokeColor=#001A33;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" value="Azure SQL Database&lt;br&gt;sql-ecommerce-prod / VendasDB&lt;br&gt;Business Critical · Zone-Redundant&lt;br&gt;Status: PRIMARY -LEITURA E ESCRITA" vertex="1">
+          <mxGeometry height="130" width="320" x="20" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_backup_pitr" parent="p4_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#5C3A00;fontSize=10;fontStyle=1;" value="Backup Point-in-Time Recovery&lt;br&gt;Retenção: 7 a 35 dias&lt;br&gt;Storage: RA-GRS (Geo-Redundante)&lt;br&gt;Frequência: A cada 5-12 minutos (log backup)" vertex="1">
+          <mxGeometry height="130" width="340" x="390" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_fg" parent="p4_primary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#5C3A00;fontSize=10;fontStyle=1;" value="Auto-Failover Group&#xa;Recurso: fg-ecommerce-prod&#xa;Política: Automática (após 30 seg de indisponibilidade)&#xa;Grace Period: 60 segundos" vertex="1">
+          <mxGeometry height="110" width="340" x="390" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_region" parent="1" style="swimlane;startSize=30;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=3;fontSize=13;fontStyle=1;fontColor=#7A4A00;rounded=1;" value="Região DR — South Central US (STANDBY)" vertex="1">
+          <mxGeometry height="430" width="890" x="980" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_sql" parent="p4_dr_region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=#BF360C;fontColor=#FFFFFF;fontSize=10;fontStyle=1;" value="Azure SQL Database -Geo-Réplica&lt;br&gt;sql-ecommerce-dr / VendasDB -Geo Replica&lt;br&gt;Modo: Somente Leitura (em standby normal)&lt;br&gt;Modo após failover: PRIMARY -LEITURA E ESCRITA&lt;br&gt;Replicação: Assíncrona contínua" vertex="1">
+          <mxGeometry height="140" width="400" x="20" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_vmss" parent="p4_dr_region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#E65100;fontColor=#5C3A00;fontSize=10;dashed=1;" value="VM Scale Set (PRÉ-PROVISIONADO)&lt;br&gt;vmss-ecommerce-dr&lt;br&gt;Instâncias: 0 em standby (escala 0-&amp;gt;3 no failover)&lt;br&gt;Imagem: Mesma do primário (Ubuntu 22.04 LTS)&lt;br&gt;Ativação: Automática via runbook de failover" vertex="1">
+          <mxGeometry height="120" width="400" x="30" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_appgw" parent="p4_dr_region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#E65100;fontColor=#5C3A00;fontSize=10;dashed=1;" value="Application Gateway (STANDBY)&#xa;agw-ecommerce-dr&#xa;Status: Pronto para receber tráfego&#xa;Ativado pelo Front Door no failover" vertex="1">
+          <mxGeometry height="120" width="380" x="470" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dr_sla" parent="p4_dr_region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#5C3A00;fontSize=11;fontStyle=1;align=left;spacingLeft=10;" value="RTO (Recovery Time Objective):&lt;br&gt;= 5 minutos (failover automático do SQL)&lt;br&gt;=10-15 min (VMSS provisionado na DR)&lt;br&gt;&lt;br&gt;RPO (Recovery Point Objective):&lt;br&gt;=5 segundos (lag de replicação normal)&lt;br&gt;&lt;br&gt;SLA Combinado: 99,99%&lt;br&gt;(&amp;lt; 53 min de downtime/ano)" vertex="1">
+          <mxGeometry height="145" width="380" x="470" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_e_repl" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;fontSize=11;strokeColor=#E65100;fontColor=#E65100;fontStyle=1;entryX=0;entryY=0.5;html=1;" target="p4_dr_sql" value="Replicação Geográfica Ativa&#xa;(Assíncrona · Contínua · Encriptada TLS)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="490" />
+              <mxPoint x="770" y="490" />
+              <mxPoint x="770" y="330" />
+            </Array>
+            <mxPoint x="320" y="480" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_fg" edge="1" parent="1" source="p4_fg" style="edgeStyle=orthogonalEdgeStyle;fontSize=11;strokeColor=#D79B00;fontColor=#D79B00;fontStyle=1;dashed=1;html=1;" target="p4_dr_appgw" value="Failover Automático&#xa;(Auto-Failover Group)">
+          <mxGeometry relative="1" x="0.6048" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1480" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_scenarios_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;fontColor=#003366;" value="CENÁRIOS DE FALHA E RESPOSTA AUTOMÁTICA" vertex="1">
+          <mxGeometry height="25" width="900" x="60" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_scenarios" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="CENÁRIO 1 - Falha de VM individual&lt;br&gt;Detecção: Health Probe do AppGW (a cada 30 seg)&lt;br&gt;Resposta: VMSS remove instância e provisiona nova automaticamente&lt;br&gt;Impacto: Zero (tráfego redistribuído pelas outras VMs ativas)&lt;br&gt;Tempo de recuperação: 2-3 minutos" vertex="1">
+          <mxGeometry height="130" width="430" x="60" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_scenarios2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="CENÁRIO 2 -Falha de Availability Zone&lt;br&gt;Detecção: Azure Infrastructure (automático)&lt;br&gt;Resposta: AppGW redireciona tráfego para as outras 2 zonas&lt;br&gt;VMSS: Provisiona instâncias nas zonas saudáveis&lt;br&gt;Impacto: Mínimo (possível aumento de latência por &amp;lt; 2 min)&lt;br&gt;Tempo de recuperação: Automático - sem intervenção manual" vertex="1">
+          <mxGeometry height="130" width="430" x="530" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_scenarios3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontColor=#7A4A00;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="CENÁRIO 3&amp;nbsp;&lt;span style=&quot;color: rgb(130, 189, 135);&quot;&gt;-&amp;nbsp;&lt;/span&gt;Falha Regional (Brazil South inteiro)&lt;br&gt;Detecção: Auto-Failover Group (após 30 seg + grace 60 seg)&lt;br&gt;SQL DB: Réplica em South Central US promovida a primary&lt;br&gt;Front Door: Redireciona tráfego para DR region (AppGW DR)&lt;br&gt;VMSS DR: Scale-out 0-&amp;gt;3 instâncias via runbook&lt;br&gt;Tempo total: RTO = 10&lt;span style=&quot;color: rgb(130, 189, 135);&quot;&gt;-&amp;nbsp;&lt;/span&gt;15 min · RPO =5 segundos" vertex="1">
+          <mxGeometry height="130" width="430" x="1000" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_scenarios4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontColor=#5C3A00;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="CENÁRIO 4 -Corrupção ou perda de dados&lt;br&gt;Detecção: Azure Monitor + alertas de integridade&lt;br&gt;Resposta: PITR (Point-in-Time Recovery)&amp;nbsp;&lt;span style=&quot;color: rgb(130, 189, 135);&quot;&gt;-&amp;nbsp;&lt;/span&gt;restauração granular&lt;br&gt;Granularidade: Qualquer ponto nos últimos 7 a 35 dias&lt;br&gt;RTO neste cenário: 30–60 min (dependendo do tamanho do DB)&lt;br&gt;RPO neste cenário: = 5 -12 minutos (frequência de log backup)" vertex="1">
+          <mxGeometry height="130" width="430" x="1470" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_obs_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;fontColor=#003366;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;OBSERVABILIDADE - PILARES DE VISIBILIDADE (Métricas - Logs &lt;/font&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;&lt;font color=&quot;#ffffff&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;-&amp;nbsp;&lt;/span&gt;&lt;font color=&quot;#ffffff&quot;&gt;Traces&amp;nbsp;&lt;/font&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;-&lt;/span&gt;&lt;span style=&quot;color: rgb(130, 189, 135); font-size: 10px; text-wrap-mode: wrap;&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;font color=&quot;#ffffff&quot;&gt;&amp;nbsp;Alertas)&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="25" width="1200" x="60" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="u6hHsd1c3wEitLMB_6W3-1" edge="1" parent="1" source="p4_monitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="p4_scenarios" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_monitor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Monitor&#xa;Recurso: mon-ecommerce-prod&#xa;Função: Coleta de métricas de todos os recursos Azure&#xa;Cobertura: VMs · AppGW · SQL DB · VNet · Front Door&#xa;Retenção: 93 dias (métricas) · 730 dias (logs)" vertex="1">
+          <mxGeometry height="130" width="350" x="20" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_law" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Log Analytics Workspace&#xa;Recurso: law-ecommerce-prod&#xa;Função: Repositório centralizado de todos os logs&#xa;Fontes: VMs (agent) · AppGW (diagnostic) · SQL DB&#xa;Consulta: KQL (Kusto Query Language)&#xa;Retenção: 90 dias (padrão) · configurável até 730 dias" vertex="1">
+          <mxGeometry height="130" width="380" x="450" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_appi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Application Insights&#xa;Recurso: appi-ecommerce-prod&#xa;Função: APM — monitoramento de performance da aplicação&#xa;Coleta: Request rate · Error rate · Response time&#xa;Traces: Distributed tracing entre componentes&#xa;Availability Test: Ping externo a cada 5 min (5 locais)" vertex="1">
+          <mxGeometry height="130" width="380" x="880" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_alerts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontColor=#5C0000;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Alertas Configurados (Action Groups)&#xa;&#xa;CRÍTICO: Falha de conexão DB → SMS + Email + PagerDuty&#xa;CRÍTICO: HTTP 5xx &gt; 1% por 5 min → SMS + Email&#xa;ALERTA: CPU VMSS &gt; 80% por 5 min → Email + Scale-Out&#xa;ALERTA: Latência P95 &gt; 500ms → Email&#xa;INFO: Scale-Out/In Event → Email&#xa;INFO: Failover iniciado → SMS + Email + Teams" vertex="1">
+          <mxGeometry height="130" width="420" x="1410" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#1A5E20;fontSize=10;fontStyle=1;align=left;spacingLeft=8;" value="Azure Dashboard (Workbook)&#xa;Recurso: dashboard-ecommerce-ops&#xa;Função: Visão operacional em tempo real&#xa;Métricas exibidas: Requests/s · Error Rate · CPU · Latência&#xa;Acesso: Equipe de SRE/Operações&#xa;Atualização: Tempo real (1 min)" vertex="1">
+          <mxGeometry height="120" width="190" x="1540" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_sla_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#003366;strokeColor=#001A33;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" value="RESUMO DE SLA E OBJETIVOS DE CONTINUIDADE:   RTO = 5 min (SQL failover automático)  ·  RTO = 10-15 min (total com VMSS DR)  ·  RPO = 5 segundos  ·  SLA Composto: 99,99%  ·  Uptime target: 99,99% = máx. 52,6 min downtime/ano" vertex="1">
+          <mxGeometry height="50" width="1330" x="20" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_e_obs1" edge="1" parent="1" source="p4_monitor" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#82B366;dashed=1;html=1;" target="p4_law" value="Métricas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_e_obs2" edge="1" parent="1" source="p4_appi" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#82B366;dashed=1;html=1;" target="p4_law" value="App Traces">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_e_obs3" edge="1" parent="1" source="p4_law" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;strokeColor=#B85450;dashed=1;html=1;" target="p4_alerts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="955" />
+              <mxPoint x="970" y="955" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

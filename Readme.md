@@ -22,7 +22,7 @@ Abaixo está cada página com uma explicação rápida do que ela mostra.
 
 ### P1 — Executive Architecture
 
-![P1 Executive Architecture](arquitetura_kauan_magaldi_trabalho_final-P1_Executive_Architecture.jpg)
+![P1 Executive Architecture]([arquitetura_kauan_magaldi_trabalho_final-P1_Executive_Architecture.jpg](https://github.com/kauanmagaldi29/Projeto_Final_Arq_de_Solucoes_Xp_Kauan_Magaldi/blob/main/arquitetura%20kauan%20magaldi%20trabalho%20final-P1%20Executive%20Architecture.jpg))
 
 Visão resumida pra quem precisa entender a arquitetura em poucos minutos. Mostra o caminho do usuário até o banco de dados, as três zonas de disponibilidade, a região de disaster recovery e a legenda de cores. Sem detalhe técnico em excesso — é a página que eu mostraria numa reunião com stakeholders de negócio.
 

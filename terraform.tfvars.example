@@ -1,0 +1,27 @@
+# Copie para terraform.tfvars e ajuste para o seu ambiente:
+#   cp terraform.tfvars.example terraform.tfvars
+# Senhas e certificados NÃO ficam aqui: use variáveis de ambiente
+#   export TF_VAR_sql_admin_password="..."
+
+project_name     = "ecommerce"
+environment      = "prod"
+location_primary = "Brazil South"
+location_dr      = "South Central US"
+
+vnet_address_space  = ["10.0.0.0/16"]
+subnet_app_prefix   = "10.0.1.0/24"
+subnet_db_prefix    = "10.0.2.0/24"
+subnet_appgw_prefix = "10.0.3.0/24"
+
+vmss_sku            = "Standard_D2s_v3"
+vmss_instance_min   = 3
+vmss_instance_max   = 6
+vmss_admin_username = "azureadmin"
+ssh_public_key      = "ssh-rsa AAAA... sua-chave-publica"
+
+sql_admin_login          = "sqladmin"
+sql_database_sku         = "BC_Gen5_4"
+sql_database_max_size_gb = 250
+
+aad_admin_object_id  = "00000000-0000-0000-0000-000000000000"
+aad_admin_login_name = "admin@seudominio.onmicrosoft.com"

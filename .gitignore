@@ -1,0 +1,12 @@
+# Segredos e valores reais do ambiente
+.env
+*.tfvars
+!terraform.tfvars.example
+
+# Terraform
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log

@@ -16,17 +16,13 @@ O diagrama foi dividido em quatro visões diferentes, porque uma arquitetura des
 
 ## Diagrama de arquitetura
 
-O arquivo `arquitetura_azure_enterprise.drawio` tem quatro páginas. Para navegar entre elas, é só abrir o arquivo em [app.diagrams.net](https://app.diagrams.net) e usar as abas que ficam no rodapé da tela (P1 Executive Architecture, P2 Solution Architecture, P3 Security and IAM, P4 DR and Observability) — não é um arquivo por página, é tudo no mesmo `.drawio`.
+O arquivo `Draw io Fluxo/arquitetura kauan magaldi trabalho final.drawio` tem quatro páginas. Para navegar entre elas, é só abrir o arquivo em [app.diagrams.net](https://app.diagrams.net) e usar as abas que ficam no rodapé da tela (P1 Executive Architecture, P2 Solution Architecture, P3 Security and IAM, P4 DR and Observability) — não é um arquivo por página, é tudo no mesmo `.drawio`.
 
 Abaixo está cada página com uma explicação rápida do que ela mostra.
 
 ### P1 — Executive Architecture
 
-<<<<<<< HEAD
 ![P1 Executive Architecture](P1_Executive_Architecture.jpg)
-=======
-![P1 Executive Architecture]([arquitetura_kauan_magaldi_trabalho_final-P1_Executive_Architecture.jpg](https://github.com/kauanmagaldi29/Projeto_Final_Arq_de_Solucoes_Xp_Kauan_Magaldi/blob/main/arquitetura%20kauan%20magaldi%20trabalho%20final-P1%20Executive%20Architecture.jpg))
->>>>>>> c89076dbc889269d6b8c73a46f90569b99302e59
 
 Visão resumida pra quem precisa entender a arquitetura em poucos minutos. Mostra o caminho do usuário até o banco de dados, as três zonas de disponibilidade, a região de disaster recovery e a legenda de cores. Sem detalhe técnico em excesso — é a página que eu mostraria numa reunião com stakeholders de negócio.
 
@@ -54,14 +50,14 @@ Disaster recovery e observabilidade. Tem os quatro cenários de falha que mapeei
 
 | Requisito do desafio | Onde está atendido |
 |---|---|
-| Múltiplas zonas de disponibilidade | P1/P2 — 3 Availability Zones em Brazil South · `terraform/compute.tf` |
-| Balanceamento de carga | Application Gateway WAF v2 · `terraform/appgateway.tf` |
-| Escalonamento automático de 3 a 6 VMs Linux | VMSS Ubuntu 22.04 com autoscale por CPU · `terraform/compute.tf` |
-| Banco de dados gerenciado (PaaS) com alta disponibilidade | Azure SQL Database Business Critical Zone-Redundant · `terraform/database.tf` |
-| Controle de acesso (IAM) das VMs ao banco | Managed Identity + RBAC · `terraform/database.tf` e `scripts/grant_managed_identity_sql_access.sql` |
-| Replicação multi-regional e backup automático | Auto-Failover Group + Geo-Replication · `terraform/database.tf` |
-| Firewall / controle de origem | Network Security Group · `terraform/network.tf` |
-| Logs e monitoramento | Azure Monitor + Log Analytics + Application Insights + Alertas · `terraform/monitoring.tf` |
+| Múltiplas zonas de disponibilidade | P1/P2 — 3 Availability Zones em Brazil South · `compute.tf` |
+| Balanceamento de carga | Application Gateway WAF v2 · `appgateway.tf` |
+| Escalonamento automático de 3 a 6 VMs Linux | VMSS Ubuntu 22.04 com autoscale por CPU · `compute.tf` |
+| Banco de dados gerenciado (PaaS) com alta disponibilidade | Azure SQL Database Business Critical Zone-Redundant · `database.tf` |
+| Controle de acesso (IAM) das VMs ao banco | Managed Identity + RBAC · `database.tf` e `scripts/grant_managed_identity_sql_access.sql` |
+| Replicação multi-regional e backup automático | Auto-Failover Group + Geo-Replication · `database.tf` |
+| Firewall / controle de origem | Network Security Group · `network.tf` |
+| Logs e monitoramento | Azure Monitor + Log Analytics + Application Insights + Alertas · `monitoring.tf` |
 
 ---
 
@@ -69,38 +65,38 @@ Disaster recovery e observabilidade. Tem os quatro cenários de falha que mapeei
 
 ```
 .
-├── README.md
-├── diagramas/
-│   └── arquitetura_azure_enterprise.drawio
-├── documentacao/
-│   └── Documentacao_Arquitetura_Azure.docx
-└── terraform/
-    ├── providers.tf
-    ├── variables.tf
-    ├── main.tf
-    ├── network.tf
-    ├── appgateway.tf
-    ├── compute.tf
-    ├── keyvault.tf
-    ├── database.tf
-    ├── monitoring.tf
-    ├── outputs.tf
-    ├── terraform.tfvars.example
-    └── scripts/
-        └── grant_managed_identity_sql_access.sql
+├── Readme.md
+├── Draw io Fluxo/
+│   └── arquitetura kauan magaldi trabalho final.drawio
+├── Documentação PDF/
+│   └── Trabalho Final Kauan Arq De Soluções - Documentação Técnica.pdf
+├── P1_Executive_Architecture.jpg … P4_DR_and_Observability.jpg
+├── providers.tf
+├── variables.tf
+├── main.tf
+├── network.tf
+├── appgateway.tf
+├── compute.tf
+├── keyvault.tf
+├── database.tf
+├── monitoring.tf
+├── outputs.tf
+├── terraform.tfvars.example
+└── scripts/
+    └── grant_managed_identity_sql_access.sql
 ```
 
 ---
 
 ## Sobre o provisionamento real
 
-Decidi não rodar essa infraestrutura de fato em produção porque ela usa serviços de nível enterprise que não cabem no free tier da Azure — Application Gateway WAF v2, SQL Database Business Critical e DDoS Protection Standard são pagos desde o primeiro minuto. Preferi manter a arquitetura no nível que eu realmente recomendaria pra um cenário de e-commerce de produção, em vez de simplificar só pra caber num crédito gratuito. Os detalhes dessa decisão e uma alternativa de prova de conceito mais barata estão documentados no Word (`documentacao/Documentacao_Arquitetura_Azure.docx`, seção 10).
+Decidi não rodar essa infraestrutura de fato em produção porque ela usa serviços de nível enterprise que não cabem no free tier da Azure — Application Gateway WAF v2, SQL Database Business Critical e DDoS Protection Standard são pagos desde o primeiro minuto. Preferi manter a arquitetura no nível que eu realmente recomendaria pra um cenário de e-commerce de produção, em vez de simplificar só pra caber num crédito gratuito. Os detalhes dessa decisão e uma alternativa de prova de conceito mais barata estão na documentação técnica em PDF (`Documentação PDF/`).
 
 ---
 
 ## Terraform — implementando na Azure
 
-O código em `terraform/` implementa, recurso por recurso, exatamente o que está desenhado na página P2. Não é um esqueleto genérico — os nomes dos recursos são os mesmos que aparecem no diagrama.
+O código em `` recurso por recurso, exatamente o que está desenhado na página P2. Não é um esqueleto genérico — os nomes dos recursos são os mesmos que aparecem no diagrama.
 
 ### Aviso de custo
 
@@ -132,7 +128,7 @@ az ad signed-in-user show --query id -o tsv
 
 ### Passo a passo
 
-**1. Configurar as variáveis**
+### 1. Configurar as variáveis
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars
